@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>telegram</title>
+<style>
+html,body{margin:0;height:100%;background:#191919;overflow:hidden}
+#f{position:absolute;left:0;top:0;width:455px;height:820px;border:0;transform-origin:0 0}
+</style></head><body>
+<iframe id="f" scrolling="no"></iframe>
+<script>
+var q=new URLSearchParams(location.search),p=(q.get("post")||"").replace(/[^0-9]/g,""),ch=(q.get("ch")||"nihon_yellow_press").replace(/[^A-Za-z0-9_]/g,""),dark=q.get("dark")!=="0";
+var W=455,H=820,f=document.getElementById("f");
+if(!dark)document.body.style.background="#fff";
+f.src="https://t.me/"+ch+"/"+(p||"1")+"?embed=1"+(dark?"&dark=1":"");
+function fit(){var w=document.documentElement.clientWidth,h=document.documentElement.clientHeight,s=Math.min(w/W,h/H,1);
+f.style.height=H+"px";f.style.transform="scale("+s+")";f.style.left=Math.max(0,(w-W*s)/2)+"px"}
+addEventListener("message",function(e){if(e.source!==f.contentWindow)return;try{var d=typeof e.data=="string"?JSON.parse(e.data):e.data;if(d&&d.event=="resize"&&d.height>100){H=Math.ceil(d.height)+2;fit()}}catch(x){}});
+addEventListener("resize",fit);fit();
+</script></body></html>
